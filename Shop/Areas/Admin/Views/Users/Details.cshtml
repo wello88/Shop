@@ -1,6 +1,8 @@
-﻿@model Shop.Models.ApplicationUser
+﻿@model Shop.Models.ViewModels.UserViewModel
 @{
     ViewData["Title"] = "User Details";
+    Layout = "~/Areas/Admin/Shared/_AdminLayout.cshtml";
+
 }
 <h1 class="h3 mb-3 text-gray-800">User Details</h1>
 
@@ -19,6 +21,8 @@
             <dd class="col-sm-9">@Model.Country</dd>
             <dt class="col-sm-3">Phone</dt>
             <dd class="col-sm-9">@Model.PhoneNumber</dd>
+
+
         </dl>
         <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
         <a asp-action="Index" class="btn btn-secondary">Back</a>

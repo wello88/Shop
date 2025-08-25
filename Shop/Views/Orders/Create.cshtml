@@ -1,0 +1,45 @@
+﻿@model Shop.Models.Order
+@{
+    ViewData["Title"] = "Place Order";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Confirm Order</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>Shipping Address</label>
+        <input asp-for="ShippingAddress" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label>Payment Method</label>
+        <input asp-for="paymentMethod" class="form-control" />
+    </div>
+
+    <h4>Order Items</h4>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Items)
+            {
+                <tr>
+                    <td>@item.Product?.Name ?? "Selected Product"</td>
+                    <td>@item.Quantity</td>
+                    <td>@item.UnitPrice.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <p><strong>Total: </strong>@Model.TotalAmount.ToString("C")</p>
+
+    <button type="submit" class="btn btn-success">Place Order</button>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

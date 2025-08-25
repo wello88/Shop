@@ -1,0 +1,12 @@
+﻿@model Shop.Models.Product
+@{
+    ViewData["Title"] = "Product Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>@Model.Name</h2>
+<p>@Model.Description</p>
+<p><strong>Price: </strong>@Model.Price.ToString("C")</p>
+
+<a asp-action="Index" class="btn btn-secondary">Back to Products</a>
+<a asp-controller="Orders" asp-action="Create" asp-route-productId="@Model.Id" class="btn btn-success">Order Now</a>
