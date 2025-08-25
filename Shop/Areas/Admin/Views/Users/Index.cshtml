@@ -1,9 +1,41 @@
-﻿@page
-@model Shop.Areas.Admin.Views.Users.IndexModel
+﻿@model IEnumerable<Shop.Models.ApplicationUser>
 @{
-    Layout = "~/Views/Shared/_AdminLayout.cshtml";
     ViewData["Title"] = "Users";
-
 }
-<h1 class="h3 mb-4 text-gray-800">Users Management</h1>
-<p>Here you can manage users</p>
+<h1 class="h3 mb-3 text-gray-800">Users</h1>
+
+<div class="card shadow">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Full Name</th>
+                        <th>Email</th>
+                        <th>City</th>
+                        <th>Country</th>
+                        <th>Phone</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var u in Model)
+                    {
+                        <tr>
+                            <td>@u.FullName</td>
+                            <td>@u.Email</td>
+                            <td>@u.City</td>
+                            <td>@u.Country</td>
+                            <td>@u.PhoneNumber</td>
+                            <td class="text-nowrap">
+                                <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@u.Id">Details</a>
+                                <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@u.Id">Edit</a>
+                                <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@u.Id">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

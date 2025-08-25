@@ -1,4 +1,21 @@
-﻿@page
-@model Shop.Areas.Admin.Views.Categories.DeleteModel
+﻿@model Shop.Models.Category
 @{
+    ViewData["Title"] = "Delete Category";
 }
+<h1 class="h3 mb-3 text-gray-800">Delete Category</h1>
+
+<div class="card shadow">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Name</dt>
+            <dd class="col-sm-9">@Model.Name</dd>
+            <dt class="col-sm-3">Description</dt>
+            <dd class="col-sm-9">@Model.Description</dd>
+        </dl>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Delete</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>

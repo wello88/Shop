@@ -1,4 +1,55 @@
-﻿@page
-@model Shop.Areas.Admin.Views.Orders.DetailsModel
+﻿@model Shop.Models.Order
 @{
+    ViewData["Title"] = "Order Details";
 }
+<h1 class="h3 mb-3 text-gray-800">Order #@Model.Id</h1>
+
+<div class="card shadow mb-4">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Customer</dt>
+            <dd class="col-sm-9">@Model.Customer?.Email</dd>
+            <dt class="col-sm-3">Order Date</dt>
+            <dd class="col-sm-9">@Model.OrderDate.ToLocalTime().ToString("g")</dd>
+            <dt class="col-sm-3">Status</dt>
+            <dd class="col-sm-9">@Model.Status</dd>
+            <dt class="col-sm-3">Shipping Address</dt>
+            <dd class="col-sm-9">@Model.ShippingAddress</dd>
+            <dt class="col-sm-3">Payment Method</dt>
+            <dd class="col-sm-9">@Model.paymentMethod</dd>
+            <dt class="col-sm-3">Total</dt>
+            <dd class="col-sm-9">@Model.TotalAmount.ToString("C")</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="card shadow">
+    <div class="card-header">Items</div>
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Unit Price</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var it in Model.Items)
+                    {
+                        <tr>
+                            <td>@it.Product?.Name</td>
+                            <td>@it.Quantity</td>
+                            <td>@it.UnitPrice.ToString("C")</td>
+                            <td>@(it.Quantity* it.UnitPrice).ToString("C")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Back</a>

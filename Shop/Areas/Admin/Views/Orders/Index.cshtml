@@ -1,4 +1,41 @@
-﻿@page
-@model Shop.Areas.Admin.Views.Orders.IndexModel
+﻿@model IEnumerable<Shop.Models.Order>
 @{
+    ViewData["Title"] = "Orders";
 }
+<h1 class="h3 mb-3 text-gray-800">Orders</h1>
+
+<div class="card shadow">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Customer</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var o in Model)
+                    {
+                        <tr>
+                            <td>@o.Id</td>
+                            <td>@o.Customer?.Email</td>
+                            <td>@o.OrderDate.ToLocalTime().ToString("g")</td>
+                            <td>@o.Status</td>
+                            <td>@o.TotalAmount.ToString("C")</td>
+                            <td class="text-nowrap">
+                                <a class="btn btn-sm btn-info" asp-action="Details" asp-route-id="@o.Id">Details</a>
+                                <a class="btn btn-sm btn-warning" asp-action="Edit" asp-route-id="@o.Id">Edit</a>
+                                <a class="btn btn-sm btn-danger" asp-action="Delete" asp-route-id="@o.Id">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

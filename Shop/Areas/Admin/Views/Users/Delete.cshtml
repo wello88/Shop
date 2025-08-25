@@ -1,4 +1,22 @@
-﻿@page
-@model Shop.Areas.Admin.Views.Users.DeleteModel
+﻿@model Shop.Models.ApplicationUser
 @{
+    ViewData["Title"] = "Delete User";
 }
+<h1 class="h3 mb-3 text-gray-800">Delete User</h1>
+
+<div class="card shadow">
+    <div class="card-body">
+        <p>Are you sure you want to delete this user?</p>
+        <dl class="row">
+            <dt class="col-sm-3">Full Name</dt>
+            <dd class="col-sm-9">@Model.FullName</dd>
+            <dt class="col-sm-3">Email</dt>
+            <dd class="col-sm-9">@Model.Email</dd>
+        </dl>
+        <form asp-action="Delete" method="post">
+            <input type="hidden" asp-for="Id" />
+            <button type="submit" class="btn btn-danger">Delete</button>
+            <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
